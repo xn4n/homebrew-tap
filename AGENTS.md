@@ -12,9 +12,14 @@ with behavior. Remote: `xn4n/homebrew-tap`.
 - `AGENTS.md`, `CLAUDE.md`: agent guidance; `CLAUDE.md` only imports
   `AGENTS.md`.
 
-- `.github/workflows/check-updates.yml`, `.github/scripts/check-updates.sh`:
-  the daily check that reports outdated packages in one issue. It covers every
-  package with a `livecheck` block, without a list to maintain.
+- `.github/workflows/check-updates.yml`: daily; bumps outdated packages,
+  verifies them and pushes to `main`. No package list is maintained: every
+  package with a `livecheck` block is covered.
+- `.github/scripts/`: `update.sh` bumps and verifies; `check-updates.sh` lists
+  in one issue what is still outdated.
+- `.github/updaters/<name>.py`: rewrites a package that `brew bump-formula-pr`
+  and `brew bump-cask-pr` cannot (several downloads, as `pi-roam`). It checks
+  every download against upstream's checksum.
 
 A new kind of file or folder is added to this list.
 
@@ -39,8 +44,8 @@ A new kind of file or folder is added to this list.
 
 ## Updates
 
-Versions in the tap are bumped by hand: change `version` and `sha256`, then run
-the checks below. `brew livecheck` only reports that a newer release exists.
+The workflow bumps versions. By hand: change the URLs and `sha256`, then run
+the checks below.
 
 An app's own updater and telemetry stay as upstream ships them. A cask for a
 self-updating app declares `auto_updates true`.

@@ -27,10 +27,15 @@ brew install xn4n/tap/pi-roam
 brew services start xn4n/tap/pi-roam   # run the server in the background
 ```
 
-## Update checks
+## Updates
 
-A daily workflow compares every package with its upstream release and lists
-outdated ones in an issue. Versions are bumped by hand.
+A daily workflow bumps packages with a new upstream release, verifies them on
+macOS and pushes them to `main`. A package that fails stays at its version and
+is listed in an issue.
+
+```bash
+brew update && brew upgrade
+```
 
 ## Layout
 

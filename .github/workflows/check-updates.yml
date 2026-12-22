@@ -6,26 +6,41 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 concurrency: check-updates
 
 jobs:
-  check:
-    # macOS, so that casks can be checked too.
+  update:
+    # macOS, so that casks can be handled too.
     runs-on: macos-latest
     env:
       HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Add the tap
+      - name: Use the checkout as the tap
         run: |
-          brew tap xn4n/tap
+          mkdir -p "$(brew --repository)/Library/Taps/xn4n"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/xn4n/homebrew-tap"
           brew trust xn4n/tap
-      - name: Check for new releases
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # No token here: this step runs what upstream just released.
+      - name: Update outdated packages
+        run: .github/scripts/update.sh
+      - name: Push
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+      - name: Report what is still outdated
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: .github/scripts/check-updates.sh

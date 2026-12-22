@@ -7,7 +7,9 @@ set -euo pipefail
 tap="xn4n/tap"
 title="Outdated packages"
 
-result="$(brew livecheck --tap "$tap" --json)"
+# livecheck exits non-zero when any one package cannot be checked.
+result="$(brew livecheck --tap "$tap" --json)" || true
+jq -e 'type == "array"' <<<"$result" >/dev/null
 echo "$result"
 
 rows="$(jq -r '.[] | select(.version.outdated == true)
