@@ -1,0 +1,28 @@
+# Checks pull requests to main on a Codemagic Mac.
+workflows:
+  check:
+    name: Check
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      vars:
+        HOMEBREW_NO_ANALYTICS: "1"
+        HOMEBREW_NO_AUTO_UPDATE: "1"
+    triggering:
+      events:
+        - pull_request
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: false
+      cancel_previous_builds: true
+    scripts:
+      - name: Use the checkout as the tap
+        script: |
+          git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+          mkdir -p "$(brew --repository)/Library/Taps/xn4n"
+          ln -s "$CM_BUILD_DIR" "$(brew --repository)/Library/Taps/xn4n/homebrew-tap"
+          brew trust xn4n/tap
+      - name: Check changed packages
+        script: .github/scripts/verify.sh

@@ -20,6 +20,7 @@ Linux is not supported.
   package with a `livecheck` block is covered.
 - `.github/workflows/check.yml`: checks changed packages on macOS; merges
   an update's pull request once it passes.
+- `codemagic.yaml`: the same check on a Codemagic Mac.
 - `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull
   requests, `verify.sh` checks, `merge.sh` merges.
 - `.github/updaters/<name>.py`: rewrites a package that `brew bump-formula-pr`
