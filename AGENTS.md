@@ -33,12 +33,13 @@ A new kind of file or folder is added to this list.
    `homepage`, `license` and a `test` block that runs the program.
 8. Add the row to the package table in `README.md`.
 
-## Updates and telemetry
+## Updates
 
-Updates should come from this tap. Where upstream offers a documented switch
-for self-updates or telemetry, a formula may turn it off. Where an app keeps
-updating itself or sending data, say so in `caveats` instead of claiming it
-is off. Do not patch a signed app bundle.
+Versions in the tap are bumped by hand: change `version` and `sha256`, then run
+the checks below. `brew livecheck` only reports that a newer release exists.
+
+An app's own updater and telemetry stay as upstream ships them. A cask for a
+self-updating app declares `auto_updates true`.
 
 ## Writing docs
 
