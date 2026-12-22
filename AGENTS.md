@@ -1,0 +1,76 @@
+# AGENTS.md
+
+Guidance for coding agents working in this repo. Keep `README.md` in sync
+with behavior. Remote: `xn4n/homebrew-tap`.
+
+## Layout
+
+- `Casks/<token>.rb`: GUI apps and other prebuilt macOS bundles or installers.
+- `Formula/<name>.rb`: command-line tools and services.
+- `README.md`: general information for people who install from the tap, and a
+  table of its packages (name, kind, systems), in alphabetical order.
+- `AGENTS.md`, `CLAUDE.md`: agent guidance; `CLAUDE.md` only imports
+  `AGENTS.md`.
+
+A new kind of file or folder is added to this list.
+
+## Adding a package
+
+1. Check that homebrew-core and homebrew-cask do not already provide it
+   (`brew search <name>`). A duplicate needs a stated reason.
+2. Download only from upstream's official release pages. Never re-host an
+   application file, and never package cracked or pirated software.
+3. Pin `version` and `sha256`; no `:latest` or `:no_check`. Where upstream
+   publishes checksums, check the download against them.
+4. Use upstream's native binaries for each declared system and CPU
+   architecture. Where there is no native release, declare that system
+   unsupported instead of substituting an emulated one.
+5. Prefer upstream's prebuilt release. Build from source only where upstream
+   publishes no usable binary.
+6. Add a `livecheck` block so new releases can be found.
+7. Casks: give `desc`, `homepage`, a `zap` stanza for leftover files, and
+   `auto_updates true` where the app updates itself. Formulae: give `desc`,
+   `homepage`, `license` and a `test` block that runs the program.
+8. Add the row to the package table in `README.md`.
+
+## Updates and telemetry
+
+Updates should come from this tap. Where upstream offers a documented switch
+for self-updates or telemetry, a formula may turn it off. Where an app keeps
+updating itself or sending data, say so in `caveats` instead of claiming it
+is off. Do not patch a signed app bundle.
+
+## Writing docs
+
+Write docs and comments in a neutral documentation style: say what a package
+does, without "you" or "your". Steps may be imperatives. Quoted program
+output stays as the program prints it.
+
+## Checking changes
+
+Run on macOS with the tap added (`brew tap xn4n/tap`):
+
+```sh
+brew style xn4n/tap
+brew audit --strict --online --cask xn4n/tap/<token>   # or --formula
+brew livecheck xn4n/tap/<name>
+brew install --cask xn4n/tap/<token>                   # or without --cask
+brew test xn4n/tap/<name>                              # formulae only
+brew uninstall --cask xn4n/tap/<token>
+```
+
+Do not report a check as passed if it was not run.
+
+## Commits
+
+Short imperative subject lines with no prefix. A version bump reads
+`Update <name> to vX.Y.Z`. Commits with an agent's contribution carry its
+`Co-Authored-By` trailer.
+
+This repo is public. Commits and files must not carry private data:
+
+- No links to private sessions or chats (such as an agent's session trailer),
+  including in pull request descriptions, comments and reviews.
+- Author and committer emails are noreply addresses only.
+- No hostnames, usernames, IPs, local paths or other details of anyone's
+  machines; use `alice`, `example.com` and the like in examples.
