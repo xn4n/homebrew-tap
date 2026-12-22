@@ -12,6 +12,10 @@ with behavior. Remote: `xn4n/homebrew-tap`.
 - `AGENTS.md`, `CLAUDE.md`: agent guidance; `CLAUDE.md` only imports
   `AGENTS.md`.
 
+- `.github/workflows/check-updates.yml`, `.github/scripts/check-updates.sh`:
+  the daily check that reports outdated packages in one issue. It covers every
+  package with a `livecheck` block, without a list to maintain.
+
 A new kind of file or folder is added to this list.
 
 ## Adding a package
@@ -20,7 +24,7 @@ A new kind of file or folder is added to this list.
    (`brew search <name>`). A duplicate needs a stated reason.
 2. Download only from upstream's official release pages. Never re-host an
    application file, and never package cracked or pirated software.
-3. Pin `version` and `sha256`; no `:latest` or `:no_check`. Where upstream
+3. Pin the version (from the URL or `version`) and `sha256`; no `:latest` or `:no_check`. Where upstream
    publishes checksums, check the download against them.
 4. Use upstream's native binaries for each declared system and CPU
    architecture. Where there is no native release, declare that system
@@ -40,6 +44,8 @@ the checks below. `brew livecheck` only reports that a newer release exists.
 
 An app's own updater and telemetry stay as upstream ships them. A cask for a
 self-updating app declares `auto_updates true`.
+
+Actions in workflows are pinned by commit SHA, with the tag in a comment.
 
 ## Writing docs
 

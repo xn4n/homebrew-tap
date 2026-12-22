@@ -27,6 +27,11 @@ brew install xn4n/tap/pi-roam
 brew services start xn4n/tap/pi-roam   # run the server in the background
 ```
 
+## Update checks
+
+A daily workflow compares every package with its upstream release and lists
+outdated ones in an issue. Versions are bumped by hand.
+
 ## Layout
 
 - `Casks/`: GUI apps

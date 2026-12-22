@@ -1,0 +1,31 @@
+name: Check updates
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: check-updates
+
+jobs:
+  check:
+    # macOS, so that casks can be checked too.
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Add the tap
+        run: |
+          brew tap xn4n/tap
+          brew trust xn4n/tap
+      - name: Check for new releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/check-updates.sh
