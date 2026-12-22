@@ -1,33 +1,33 @@
 # homebrew-tap
 
-Homebrew tap pribadi.
+A personal Homebrew tap.
 
-## Cara pakai
+## Usage
 
 ```bash
 brew tap xn4n/tap
-brew install xn4n/tap/<nama-formula>          # tool CLI
-brew install --cask xn4n/tap/<nama-cask>      # aplikasi GUI
+brew install xn4n/tap/<formula>          # command-line tools
+brew install --cask xn4n/tap/<cask>      # GUI apps
 ```
 
-Jika Homebrew meminta tap ini dipercaya dulu:
+If Homebrew asks for the tap to be trusted first:
 
 ```bash
 brew trust xn4n/tap
 ```
 
-## Paket
+## Packages
 
-| Nama | Jenis | Sistem |
+| Name | Kind | Systems |
 |---|---|---|
 | [`pi-roam`](Formula/pi-roam.rb) | formula | macOS (Apple Silicon, Intel), Linux (arm64, x86_64) |
 
 ```bash
 brew install xn4n/tap/pi-roam
-brew services start xn4n/tap/pi-roam   # jalankan server di background
+brew services start xn4n/tap/pi-roam   # run the server in the background
 ```
 
-## Struktur
+## Layout
 
-- `Casks/` untuk aplikasi GUI
-- `Formula/` untuk tool CLI
+- `Casks/`: GUI apps
+- `Formula/`: command-line tools

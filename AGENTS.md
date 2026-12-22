@@ -43,7 +43,7 @@ self-updating app declares `auto_updates true`.
 
 ## Writing docs
 
-Write docs and comments in a neutral documentation style: say what a package
+Write docs and comments in English, in a neutral documentation style: say what a package
 does, without "you" or "your". Steps may be imperatives. Quoted program
 output stays as the program prints it.
 
