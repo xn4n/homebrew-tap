@@ -29,9 +29,9 @@ brew services start xn4n/tap/pi-roam   # run the server in the background
 
 ## Updates
 
-A daily workflow bumps packages with a new upstream release, verifies them on
-macOS and pushes them to `main`. A package that fails stays at its version and
-is listed in an issue.
+A daily workflow opens a pull request for each package with a new upstream
+release. It is merged once the checks pass on Linux and macOS; otherwise it
+stays open.
 
 ```bash
 brew update && brew upgrade

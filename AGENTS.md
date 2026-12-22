@@ -12,11 +12,13 @@ with behavior. Remote: `xn4n/homebrew-tap`.
 - `AGENTS.md`, `CLAUDE.md`: agent guidance; `CLAUDE.md` only imports
   `AGENTS.md`.
 
-- `.github/workflows/check-updates.yml`: daily; bumps outdated packages,
-  verifies them and pushes to `main`. No package list is maintained: every
+- `.github/workflows/update.yml`: daily; opens a pull request
+  `update/<name>` per outdated package and starts `check.yml` on it. Every
   package with a `livecheck` block is covered.
-- `.github/scripts/`: `update.sh` bumps and verifies; `check-updates.sh` lists
-  in one issue what is still outdated.
+- `.github/workflows/check.yml`: checks changed packages on Linux and macOS;
+  merges an update's pull request once both pass.
+- `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull
+  requests, `verify.sh` checks, `merge.sh` merges.
 - `.github/updaters/<name>.py`: rewrites a package that `brew bump-formula-pr`
   and `brew bump-cask-pr` cannot (several downloads, as `pi-roam`). It checks
   every download against upstream's checksum.
@@ -44,7 +46,7 @@ A new kind of file or folder is added to this list.
 
 ## Updates
 
-The workflow bumps versions. By hand: change the URLs and `sha256`, then run
+The workflows bump versions through pull requests. By hand: change the URLs and `sha256`, then run
 the checks below.
 
 An app's own updater and telemetry stay as upstream ships them. A cask for a
