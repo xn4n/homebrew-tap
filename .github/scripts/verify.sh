@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Check the tap's style, then audit, install and test every package that
-# differs from main. Casks are checked on macOS only.
+# differs from main.
 set -euo pipefail
 
 tap="xn4n/tap"
@@ -13,7 +13,6 @@ for file in $changed; do
   name="$(basename "$file" .rb)"
   case "$file" in
     Casks/*)
-      [ "$(uname)" = Darwin ] || continue
       brew audit --strict --online --cask "$tap/$name"
       brew install --cask "$tap/$name"
       ;;

@@ -3,6 +3,9 @@
 Guidance for coding agents working in this repo. Keep `README.md` in sync
 with behavior. Remote: `xn4n/homebrew-tap`.
 
+This tap is for macOS only. Packages, scripts and workflows target macOS;
+Linux is not supported.
+
 ## Layout
 
 - `Casks/<token>.rb`: GUI apps and other prebuilt macOS bundles or installers.
@@ -15,8 +18,8 @@ with behavior. Remote: `xn4n/homebrew-tap`.
 - `.github/workflows/update.yml`: daily; opens a pull request
   `update/<name>` per outdated package and starts `check.yml` on it. Every
   package with a `livecheck` block is covered.
-- `.github/workflows/check.yml`: checks changed packages on Linux and macOS;
-  merges an update's pull request once both pass.
+- `.github/workflows/check.yml`: checks changed packages on macOS; merges
+  an update's pull request once it passes.
 - `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull
   requests, `verify.sh` checks, `merge.sh` merges.
 - `.github/updaters/<name>.py`: rewrites a package that `brew bump-formula-pr`
@@ -33,8 +36,8 @@ A new kind of file or folder is added to this list.
    application file, and never package cracked or pirated software.
 3. Pin the version (from the URL or `version`) and `sha256`; no `:latest` or `:no_check`. Where upstream
    publishes checksums, check the download against them.
-4. Use upstream's native binaries for each declared system and CPU
-   architecture. Where there is no native release, declare that system
+4. Use upstream's native macOS binaries for each declared CPU
+   architecture. Where there is no native release, declare that architecture
    unsupported instead of substituting an emulated one.
 5. Prefer upstream's prebuilt release. Build from source only where upstream
    publishes no usable binary.
@@ -62,7 +65,7 @@ output stays as the program prints it.
 
 ## Checking changes
 
-Run on macOS with the tap added (`brew tap xn4n/tap`):
+Run with the tap added (`brew tap xn4n/tap`):
 
 ```sh
 brew style xn4n/tap

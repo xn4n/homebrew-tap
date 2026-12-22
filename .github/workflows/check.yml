@@ -16,11 +16,7 @@ permissions:
 
 jobs:
   check:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-26]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       HOMEBREW_NO_ANALYTICS: "1"
@@ -32,10 +28,6 @@ jobs:
           persist-credentials: false
       - name: Use the checkout as the tap
         run: |
-          if [ "$RUNNER_OS" = Linux ]; then
-            echo /home/linuxbrew/.linuxbrew/bin >>"$GITHUB_PATH"
-            export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
-          fi
           mkdir -p "$(brew --repository)/Library/Taps/xn4n"
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/xn4n/homebrew-tap"
           brew trust xn4n/tap

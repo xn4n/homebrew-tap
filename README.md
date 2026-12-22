@@ -1,6 +1,6 @@
 # homebrew-tap
 
-A personal Homebrew tap.
+A personal Homebrew tap for macOS.
 
 ## Usage
 
@@ -29,7 +29,7 @@ brew install --cask xn4n/tap/pi-roam
 ## Updates
 
 A daily workflow opens a pull request for each package with a new upstream
-release. It is merged once the checks pass on Linux and macOS; otherwise it
+release. It is merged once the checks pass on macOS; otherwise it
 stays open.
 
 ```bash
