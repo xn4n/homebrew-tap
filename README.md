@@ -20,11 +20,10 @@ brew trust xn4n/tap
 
 | Name | Kind | Systems |
 |---|---|---|
-| [`pi-roam`](Formula/pi-roam.rb) | formula | macOS (Apple Silicon, Intel), Linux (arm64, x86_64) |
+| [`pi-roam`](Casks/pi-roam.rb) | cask | macOS 26.2 or later, Apple Silicon |
 
 ```bash
-brew install xn4n/tap/pi-roam
-brew services start xn4n/tap/pi-roam   # run the server in the background
+brew install --cask xn4n/tap/pi-roam
 ```
 
 ## Updates

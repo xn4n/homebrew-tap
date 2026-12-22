@@ -20,7 +20,7 @@ with behavior. Remote: `xn4n/homebrew-tap`.
 - `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull
   requests, `verify.sh` checks, `merge.sh` merges.
 - `.github/updaters/<name>.py`: rewrites a package that `brew bump-formula-pr`
-  and `brew bump-cask-pr` cannot (several downloads, as `pi-roam`). It checks
+  and `brew bump-cask-pr` cannot (several downloads, for example). It checks
   every download against upstream's checksum.
 
 A new kind of file or folder is added to this list.

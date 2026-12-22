@@ -18,7 +18,8 @@ concurrency: update
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # macOS: bumping a cask opens its disk image.
+    runs-on: macos-26
     timeout-minutes: 30
     env:
       HOMEBREW_NO_ANALYTICS: "1"
@@ -30,8 +31,6 @@ jobs:
           persist-credentials: false
       - name: Use the checkout as the tap
         run: |
-          echo /home/linuxbrew/.linuxbrew/bin >>"$GITHUB_PATH"
-          export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           mkdir -p "$(brew --repository)/Library/Taps/xn4n"
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/xn4n/homebrew-tap"
           brew trust xn4n/tap
