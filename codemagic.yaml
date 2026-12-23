@@ -1,5 +1,5 @@
 # Backup for check.yml: checks a pull request to main on a Codemagic Mac when
-# check.yml labels it, which it does only if GitHub gave its job no runner.
+# check.yml labels it, which it does only if GitHub gave its job no runner within 10 minutes.
 # A passed update is merged by .github/workflows/codemagic-merge.yml.
 workflows:
   check:
