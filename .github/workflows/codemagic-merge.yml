@@ -1,0 +1,44 @@
+name: Codemagic merge
+
+# Merges an update's pull request once Codemagic's Check passes on its head.
+# merge.sh accepts only the update bot's own branches, never a fork's.
+
+on:
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.check_run.app.slug == 'codemagic-ci-cd' &&
+      github.event.check_run.name == 'Check' &&
+      github.event.check_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: publish-main
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Merge the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.check_run.head_sha }}
+        run: |
+          BRANCH="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" --jq \
+            'map(select(.state == "open" and (.head.ref | startswith("update/"))))[0].head.ref // empty')"
+          if [ -z "$BRANCH" ]; then
+            echo "No open update at $SHA"
+            exit 0
+          fi
+          export BRANCH
+          .github/scripts/merge.sh

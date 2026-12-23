@@ -1,4 +1,5 @@
-# Checks pull requests to main on a Codemagic Mac.
+# Checks pull requests to main on a Codemagic Mac. A passed update is merged by
+# .github/workflows/codemagic-merge.yml.
 workflows:
   check:
     name: Check
