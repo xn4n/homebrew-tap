@@ -20,7 +20,9 @@ Linux is not supported.
   package with a `livecheck` block is covered.
 - `.github/workflows/check.yml`: checks changed packages on macOS; merges
   an update's pull request once it passes.
-- `codemagic.yaml`: the same check on a Codemagic Mac.
+- `codemagic.yaml`: backup for the same check on a Codemagic Mac, started by
+  the `codemagic` label that `check.yml` adds when no GitHub runner took it.
+  Its monthly minutes are limited.
 - `.github/workflows/codemagic-merge.yml`: merges an update's pull request
   once the Codemagic check passes.
 - `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull

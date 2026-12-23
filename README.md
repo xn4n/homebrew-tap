@@ -29,7 +29,8 @@ brew install --cask xn4n/tap/pi-roam
 ## Updates
 
 A daily workflow opens a pull request for each package with a new upstream
-release. It is merged once a check passes on macOS (GitHub Actions or Codemagic); otherwise it
+release. It is merged once the check passes on macOS (GitHub Actions, with Codemagic as
+backup when no runner is available); otherwise it
 stays open.
 
 ```bash

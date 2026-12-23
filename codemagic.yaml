@@ -1,5 +1,6 @@
-# Checks pull requests to main on a Codemagic Mac. A passed update is merged by
-# .github/workflows/codemagic-merge.yml.
+# Backup for check.yml: checks a pull request to main on a Codemagic Mac when
+# check.yml labels it, which it does only if GitHub gave its job no runner.
+# A passed update is merged by .github/workflows/codemagic-merge.yml.
 workflows:
   check:
     name: Check
@@ -12,7 +13,7 @@ workflows:
         HOMEBREW_NO_AUTO_UPDATE: "1"
     triggering:
       events:
-        - pull_request
+        - pull_request_labeled
       branch_patterns:
         - pattern: main
           include: true
