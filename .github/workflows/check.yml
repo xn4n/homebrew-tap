@@ -3,7 +3,7 @@ name: Check
 # Checks pull requests, and a branch on Run workflow. A passed run that
 # update.yml dispatched on update/<name> merges its pull request. When GitHub
 # gives the check no macOS runner within 10 minutes, the pull request is labelled, which starts
-# the backup check on Codemagic.
+# the backup check on Codemagic and cancels this run.
 
 on:
   pull_request:
@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      actions: read
+      actions: write
       issues: write
       pull-requests: write
     steps:
@@ -101,4 +101,5 @@ jobs:
           # Only adding a label starts a build, so remove an earlier one first.
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$number/labels/codemagic" >/dev/null 2>&1 || true
           gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f "labels[]=codemagic" >/dev/null
-          echo "Asked Codemagic to check pull request #$number."
+          echo "Asked Codemagic to check pull request #$number; cancelling this run."
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" >/dev/null
