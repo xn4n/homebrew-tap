@@ -2,8 +2,8 @@ name: Check
 
 # Checks pull requests, and a branch on Run workflow. A passed run that
 # update.yml dispatched on update/<name> merges its pull request. When GitHub
-# gives the check no macOS runner within 10 minutes, the pull request is labelled, which starts
-# the backup check on Codemagic and cancels this run.
+# gives the check no macOS runner, the pull request is labelled, which starts
+# the backup check on Codemagic.
 
 on:
   pull_request:
@@ -62,44 +62,31 @@ jobs:
           SHA: ${{ github.sha }}
         run: .github/scripts/merge.sh
 
-  # Runs beside check, on Linux: GitHub has no time limit for a queued job.
   backup:
-    if: ${{ github.event.pull_request.head.repo.fork != true }}
+    needs: check
+    if: ${{ !cancelled() && needs.check.result != 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
-      actions: write
+      actions: read
       issues: write
       pull-requests: write
     steps:
-      # Codemagic is asked when the check has no runner after 10 minutes. A
-      # check that got one does not spend Codemagic minutes, whatever its
-      # result.
-      - name: Ask Codemagic when no runner takes the check
+      # A job without a single step never got a runner. A check that ran and
+      # failed does not spend Codemagic minutes.
+      - name: Ask Codemagic when no runner took the check
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
-          WAIT_SECONDS: "600"
         run: |
-          job() {
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
-              --jq '.jobs[] | select(.name == "check") | "\(.status) \(.steps | length)"'
-          }
-          while true; do
-            read -r status steps <<<"$(job)"
-            case "$status" in
-              in_progress) echo "The check has a runner."; exit 0 ;;
-              completed)
-                [ "$steps" = 0 ] && break
-                echo "The check ran; no backup needed."; exit 0 ;;
-            esac
-            [ "$SECONDS" -ge "$WAIT_SECONDS" ] && break
-            sleep 30
-          done
+          steps="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name == "check") | .steps | length')"
+          if [ "$steps" != 0 ]; then
+            echo "The check ran; no backup needed."
+            exit 0
+          fi
           number="$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY%/*}:$BRANCH&base=main&state=open" --jq '.[0].number // empty')"
           [ -n "$number" ] || exit 0
           # Only adding a label starts a build, so remove an earlier one first.
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$number/labels/codemagic" >/dev/null 2>&1 || true
           gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f "labels[]=codemagic" >/dev/null
-          echo "Asked Codemagic to check pull request #$number; cancelling this run."
-          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" >/dev/null

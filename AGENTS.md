@@ -21,9 +21,10 @@ Linux is not supported.
 - `.github/workflows/check.yml`: checks changed packages on macOS; merges
   an update's pull request once it passes.
 - `codemagic.yaml`: backup for the same check on a Codemagic Mac, started by
-  the `codemagic` label that `check.yml` adds when no GitHub runner took it
-  within 10 minutes.
-  Its monthly minutes are limited.
+  the `codemagic` label that `check.yml` adds when no GitHub runner took it.
+  Its monthly minutes are limited. It can also be
+  started by hand: add the label to a pull request, or Start new build in
+  Codemagic.
 - `.github/workflows/codemagic-merge.yml`: merges an update's pull request
   once the Codemagic check passes.
 - `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull
