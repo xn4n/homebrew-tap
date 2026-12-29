@@ -26,5 +26,7 @@ workflows:
           mkdir -p "$(brew --repository)/Library/Taps/xn4n"
           ln -s "$CM_BUILD_DIR" "$(brew --repository)/Library/Taps/xn4n/homebrew-tap"
           brew trust xn4n/tap
+      - name: Test portable updaters
+        script: python3 -m unittest discover -s .github/tests
       - name: Check changed packages
         script: .github/scripts/verify.sh

@@ -3,8 +3,8 @@
 Guidance for coding agents working in this repo. Keep `README.md` in sync
 with behavior. Remote: `xn4n/homebrew-tap`.
 
-This tap is for macOS only. Packages, scripts and workflows target macOS;
-Linux is not supported.
+This tap packages macOS software only. Native installation and audit checks
+run on macOS; portable update discovery and hashing run on Linux.
 
 ## Layout
 
@@ -17,7 +17,7 @@ Linux is not supported.
 
 - `.github/workflows/update.yml`: daily; opens a pull request
   `update/<name>` per outdated package and starts `check.yml` on it. Every
-  package with a `livecheck` block is covered.
+  package must have a portable updater.
 - `.github/workflows/check.yml`: checks changed packages on macOS; merges
   an update's pull request once it passes.
 - `codemagic.yaml`: backup for the same check on a Codemagic Mac, started by
@@ -29,9 +29,10 @@ Linux is not supported.
   once the Codemagic check passes.
 - `.github/scripts/`: `update.sh` bumps, `propose.sh` opens the pull
   requests, `verify.sh` checks, `merge.sh` merges.
-- `.github/updaters/<name>.py`: rewrites a package that `brew bump-formula-pr`
-  and `brew bump-cask-pr` cannot (several downloads, for example). It checks
-  every download against upstream's checksum.
+- `.github/updaters/<name>.py`: reads official release metadata and updates
+  only the package file, printing the new version or nothing when unchanged.
+  Verify upstream checksums where published.
+- `.github/tests/`: tests for portable updaters, run on Linux.
 
 A new kind of file or folder is added to this list.
 
@@ -48,7 +49,8 @@ A new kind of file or folder is added to this list.
    unsupported instead of substituting an emulated one.
 5. Prefer upstream's prebuilt release. Build from source only where upstream
    publishes no usable binary.
-6. Add a `livecheck` block so new releases can be found.
+6. Add a `livecheck` block and a portable updater so new releases can be found
+   without a macOS runner; add tests for the updater.
 7. Casks: give `desc`, `homepage`, a `zap` stanza for leftover files, and
    `auto_updates true` where the app updates itself. Formulae: give `desc`,
    `homepage`, `license` and a `test` block that runs the program.
@@ -56,7 +58,8 @@ A new kind of file or folder is added to this list.
 
 ## Updates
 
-The workflows bump versions through pull requests. By hand: change the URLs and `sha256`, then run
+The Linux Update workflow bumps versions through pull requests; native macOS
+checks must pass before package updates merge. By hand: change the URLs and `sha256`, then run
 the checks below.
 
 An app's own updater and telemetry stay as upstream ships them. A cask for a

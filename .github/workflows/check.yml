@@ -17,6 +17,14 @@ permissions:
   contents: read
 
 jobs:
+  updaters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest discover -s .github/tests
+      - run: for script in .github/scripts/*.sh; do bash -n "$script" || exit 1; done
+
   check:
     runs-on: macos-26
     timeout-minutes: 60
@@ -40,7 +48,7 @@ jobs:
         run: .github/scripts/verify.sh
 
   merge:
-    needs: check
+    needs: [check, updaters]
     if: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'update/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

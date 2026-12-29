@@ -28,10 +28,10 @@ brew install --cask xn4n/tap/pi-roam
 
 ## Updates
 
-A daily workflow opens a pull request for each package with a new upstream
-release. It is merged once the check passes on macOS (GitHub Actions, with Codemagic as
-backup when no runner is available); otherwise it
-stays open.
+A daily Linux workflow checks upstream releases and hashes official downloads
+without waiting for a macOS runner. It opens a pull request for each update.
+Native macOS checks run on GitHub Actions (Codemagic backup when no runner is
+available); an update merges only after validation succeeds.
 
 ```bash
 brew update && brew upgrade
